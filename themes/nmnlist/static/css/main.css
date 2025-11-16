@@ -229,7 +229,8 @@ header time {
   border-left: 2px solid transparent;
 }
 
-.article-item:hover .article-item-content {
+.article-item:hover .article-item-content,
+.article-active .article-item-content {
   border-left-color: #000;
   padding-left: 1em;
   margin-left: -1em;
@@ -273,8 +274,19 @@ header time {
   pointer-events: none;
 }
 
-.article-item:hover .article-item-image {
+/* First article shows image by default */
+.article-item-first .article-item-image {
   display: block;
+}
+
+/* Active article (last hovered) shows its image */
+.article-active .article-item-image {
+  display: block;
+}
+
+/* Hide first article's default image when another is active */
+.article-item-first:not(.article-active) .article-item-image {
+  display: none;
 }
 
 .article-item-image img {

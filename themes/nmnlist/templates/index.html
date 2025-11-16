@@ -4,7 +4,7 @@
 
 {% if articles %}
     {% for article in articles %}
-    <div class="article-item">
+    <div class="article-item{% if loop.first %} article-item-first{% endif %}">
         <div class="article-item-content">
             <h2><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h2>
             {% if not HIDE_DATE %}<time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time>{% endif %}
@@ -21,6 +21,28 @@
         {% endif %}
     </div>
     {% endfor %}
+
+<script>
+// Handle article image visibility - remember last hovered article
+(function() {
+    const articles = document.querySelectorAll('.article-item');
+    const firstArticle = document.querySelector('.article-item-first');
+    let activeArticle = firstArticle; // First article is active by default
+
+    articles.forEach(article => {
+        article.addEventListener('mouseenter', function() {
+            // Remove active class from previous article
+            if (activeArticle) {
+                activeArticle.classList.remove('article-active');
+            }
+
+            // Set this article as active
+            activeArticle = this;
+            this.classList.add('article-active');
+        });
+    });
+})();
+</script>
 {% else %}
     <p>No articles yet.</p>
 {% endif %}
