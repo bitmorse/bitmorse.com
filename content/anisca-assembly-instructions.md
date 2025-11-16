@@ -1,5 +1,5 @@
 Title: Anisca Bird assembly instruction video
-Date: 2024-12-15 10:00
+Date: 2022-02-09 10:00
 Category: Blog
 Tags: hardware, barn-owl, wildlife, monitoring, assembly
 Slug: anisca-assembly-instructions

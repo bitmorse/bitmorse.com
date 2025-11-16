@@ -17,6 +17,11 @@ Industrial bearings fail gradually, but catastrophically. Early detection is cru
 
 The system uses NASA's IMS bearing dataset from 2003 - real acceleration data from bearings running until failure. I trained an autoencoder on normal bearing operation, so it learns to reconstruct healthy vibration patterns. When a bearing starts degrading, the reconstruction error increases, flagging potential failures.
 
+<figure>
+<img src="{static}/images/bearing_test_rig.png" alt="NASA IMS bearing test rig">
+<figcaption>Data was collected from this rig in 2003, providing a comprehensive baseline for bearing performance under constant conditions.</figcaption>
+</figure>
+
 **Data processing pipeline:**
 
 1. Raw acceleration sampled at 20kHz
@@ -33,7 +38,10 @@ The MAX78000's onboard CNN accelerator makes this practical:
 - **Total processing:** 318ms (including preprocessing)
 - **Model size:** 4-bit quantization
 
-![Autoencoder reconstruction error over time as bearing degrades](images/exp1_b3_animation.gif)
+<figure>
+<img src="{static}/images/exp1_b3_animation.gif" alt="Autoencoder reconstruction error over time">
+<figcaption>Autoencoder reconstruction error over time as bearing degrades.</figcaption>
+</figure>
 
 The system successfully detected inner race defects and outer race failures across three NASA test experiments. The animation above shows the autoencoder's reconstruction error increasing as bearings degrade.
 
