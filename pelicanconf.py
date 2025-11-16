@@ -32,5 +32,11 @@ SOCIAL = (('Twitter', 'https://twitter.com/bitmorsebits'),
 
 DEFAULT_PAGINATION = 10
 
+# Static files to copy
+STATIC_PATHS = ['images', 'llms.txt']
+EXTRA_PATH_METADATA = {
+    'llms.txt': {'path': 'llms.txt'},
+}
+
 # Uncomment following line if you want document-relative URLs when developing
 #RELATIVE_URLS = True

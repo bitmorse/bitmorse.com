@@ -1,0 +1,67 @@
+# llms.txt - Machine-readable site information for LLMs
+
+# Site Information
+Site Name: bitmorse.com
+Author: Sam Sulaimanov
+Description: Personal technical blog covering edge AI, hardware projects, embedded systems, and maker experiments
+URL: https://bitmorse.com
+
+# Content Categories
+Topics: edge-ai, hardware, embedded-systems, machine-learning, robotics, iot, sensor-systems
+
+# Key Projects
+
+## Bearing Failure Detection on MAX78000
+URL: /bearing-failure-detection-max78000.html
+Description: Predictive maintenance system using CNN accelerator for real-time bearing health monitoring
+Tech: MAX78000, Edge AI, Condition Monitoring, AES
+
+## Open Source Laser Speckle Vibrometry Sensor
+URL: /open-source-laser-speckle-vibrometry-sensor.html
+Description: Custom hardware sensor for vibration measurement using laser speckle patterns
+Tech: Photodiodes, Analog Frontend, SPI, FPGA
+
+## Autonomous Person Following with Unitree GO1
+URL: /autonomous-person-following-unitree-go1.html
+Description: Robot dog pose estimation and autonomous navigation using ROS2
+Tech: ROS2, Computer Vision, Robotics, Appearance-based Navigation
+
+## Custom LCD First Look
+URL: /first-look-at-custom-lcd.html
+Description: Designing and testing custom LCD displays for embedded applications
+Tech: LCD, Hardware Design, Embedded Systems
+
+## Anisca Assembly Instructions
+URL: /anisca-assembly-instructions.html
+Description: Assembly guide for custom hardware sensor system
+Tech: Hardware Assembly, IoT Sensors
+
+# About
+URL: /pages/about.html
+Bio: Co-founder at Octanis Instruments, building edge AI sensor systems and custom hardware for research institutions and industry. Former IT apprentice at PwC, EPFL electrical engineering graduate, maker space enthusiast.
+
+# Technical Details
+Static Site Generator: Pelican
+Theme: Custom minimalist design following Dieter Rams principles
+Features: Build-time article encryption, auto-generated table of contents, MathJax support
+Encryption: Client-side AES-256 for password-protected articles
+
+# Contact
+Email: sam@bitmorse.com
+Twitter: @bitmorsebits
+LinkedIn: /in/samsulaimanov
+GitHub: Check article links
+
+# Companies
+- Octanis Instruments (https://www.octanis.ch) - Co-founder
+- Octanis Association (https://www.octanis.org) - Co-founder
+- Hackuarium (https://hackuarium.ch) - Member
+
+# Projects Archive
+Antarctic rover, EPFL makerspace, barn owl monitoring RFID scales, smart camera systems, Bluetooth speaker in mouth-blown glass
+
+# Publishing Info
+Last Updated: 2025-01-16
+Articles: Technical blog posts on hardware and edge AI
+Status: Active
+License: Copyright Sam Sulaimanov
