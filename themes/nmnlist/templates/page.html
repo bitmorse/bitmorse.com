@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }}{% endblock %}
+{% block content %}
+<div style="position: relative;">
+    <div style="max-width: 28em;">
+        <header>
+            <h1>{{ page.title }}</h1>
+        </header>
+        <article>
+            {{ page.content }}
+        </article>
+    </div>
+    {% if page.image %}
+    <img src="{{ SITEURL }}/{{ page.image }}" alt="{{ page.title }}" style="position: absolute; left: calc(28em + 4em); top: 0; width: 380px; max-width: 30vw; border: 1px solid #000;">
+    {% endif %}
+</div>
+{% endblock %}

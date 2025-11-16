@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <title>{% block title %}{{ SITENAME }}{%endblock%}</title>
+        <meta charset="utf-8" />
+        <link rel="stylesheet" href="{{ SITEURL }}/theme/css/{{ CSS_FILE }}" type="text/css" />
+        <link href="{{ SITEURL }}/{{ FEED }}" type="application/atom+xml" rel="alternate" title="{{ SITENAME }} ATOM Feed" />
+        {% if FEED_RSS %}
+        <link href="{{ SITEURL }}/{{ FEED_RSS }}" type="application/atom+xml" rel="alternate" title="{{ SITENAME }} RSS Feed" />
+        {% endif %}
+
+</head>
+
+<body>
+        {% block content %}
+        {% endblock %}
+
+        <footer>
+            <nav>
+                <ul>
+                {% for page in pages %}
+                    <li><a href="{{ SITEURL }}/{{ page.url }}">{{ page.title }}</a>{% if not loop.last %} ::{% endif %}</li>
+                {% endfor %}
+                {% if categories|length > 1 %}
+                    <li>&dot; <a href="{{ SITEURL }}/categories.html">Categories</a></li>
+                {% endif %}
+                {% if tags|length > 1 %}
+                    <li>&dot; <a href="{{ SITEURL }}/tags.html">Tags</a></li>
+                {% endif %}
+
+                </ul>
+            </nav>
+         </footer>
+
+</body>
+</html>

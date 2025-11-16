@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <title>{% block title %}{{ SITENAME }}{%endblock%}</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="{{ SITEURL }}/theme/css/{{ CSS_FILE }}" type="text/css" />
+        <link href="{{ SITEURL }}/{{ FEED }}" type="application/atom+xml" rel="alternate" title="{{ SITENAME }} ATOM Feed" />
+        {% if FEED_RSS %}
+        <link href="{{ SITEURL }}/{{ FEED_RSS }}" type="application/atom+xml" rel="alternate" title="{{ SITENAME }} RSS Feed" />
+        {% endif %}
+        <script>
+          MathJax = {
+            tex: {
+              inlineMath: [['$', '$'], ['\\(', '\\)']],
+              displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+          };
+        </script>
+        <script type="text/javascript" id="MathJax-script" async
+          src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+        </script>
+</head>
+
+<body>
+        <div class="content-wrapper">
+            <div class="site-header">
+                <h1><a href="{{ SITEURL }}/">{{ SITENAME }}</a></h1>
+                {% if SITESUBTITLE %}<p class="site-subtitle">{{ SITESUBTITLE }}</p>{% endif %}
+                <nav class="header-nav">
+                    <ul>
+                        {% for page in pages %}
+                        <li><a href="{{ SITEURL }}/{{ page.url }}">{{ page.title }}</a></li>
+                        {% endfor %}
+                        {% set tag_counts = [] %}
+                        {% for tag, articles in tags %}
+                        {% set _ = tag_counts.append((tag, articles|length)) %}
+                        {% endfor %}
+                        {% for tag, count in (tag_counts|sort(attribute=1, reverse=True))[:3] %}
+                        <li><a href="{{ SITEURL }}/{{ tag.url }}">{{ tag }} ({{ count }})</a></li>
+                        {% endfor %}
+                    </ul>
+                </nav>
+            </div>
+
+            {% block content %}
+            {% endblock %}
+
+            <footer>
+            <nav>
+                <ul>
+                {% for page in pages %}
+                    <li><a href="{{ SITEURL }}/{{ page.url }}">{{ page.title }}</a></li>
+                {% endfor %}
+                {% if categories|length > 1 %}
+                    <li><a href="{{ SITEURL }}/categories.html">Categories</a></li>
+                {% endif %}
+                {% if tags|length > 1 %}
+                    <li><a href="{{ SITEURL }}/tags.html">Tags</a></li>
+                {% endif %}
+                    <li><a href="{{ SITEURL }}/archives.html">Archives</a></li>
+                </ul>
+            </nav>
+         </footer>
+        </div>
+</body>
+</html>

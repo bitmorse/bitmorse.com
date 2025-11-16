@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block content %}
+<header>
+    <h1>{{ article.title }}</h1>
+    {% if not HIDE_DATE %}<time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time>{% endif %}
+</header>
+
+<div id="password-prompt">
+    <p>This article is password protected.</p>
+    <input type="password" id="password-input" placeholder="Enter password" />
+    <button onclick="decrypt()">Unlock</button>
+    <p id="error-message" style="color: #666; display: none;">Incorrect password</p>
+</div>
+
+<article id="protected-content" style="display: none;">
+    {{ article.content }}
+</article>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+<script>
+    // The encrypted content will be stored here
+    const encryptedContent = `{{ article.encrypted_content|safe }}`;
+
+    function decrypt() {
+        const password = document.getElementById('password-input').value;
+        const errorMsg = document.getElementById('error-message');
+
+        try {
+            const decrypted = CryptoJS.AES.decrypt(encryptedContent, password).toString(CryptoJS.enc.Utf8);
+
+            if (decrypted) {
+                document.getElementById('password-prompt').style.display = 'none';
+                document.getElementById('protected-content').innerHTML = decrypted;
+                document.getElementById('protected-content').style.display = 'block';
+                errorMsg.style.display = 'none';
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        } catch (e) {
+            errorMsg.style.display = 'block';
+        }
+    }
+
+    // Allow Enter key to submit
+    document.getElementById('password-input').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            decrypt();
+        }
+    });
+</script>
+{% endblock %}
