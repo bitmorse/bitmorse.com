@@ -242,7 +242,11 @@ def main():
 
     # Encrypt each article
     for slug in encrypted_slugs:
+        # Try both URL formats: slug.html and slug/index.html
         html_path = output_dir / f"{slug}.html"
+        if not html_path.exists():
+            html_path = output_dir / slug / "index.html"
+
         if html_path.exists():
             encrypt_article(html_path, password)
         else:

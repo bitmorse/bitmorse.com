@@ -32,6 +32,10 @@ SOCIAL = (('Twitter', 'https://twitter.com/bitmorsebits'),
 
 DEFAULT_PAGINATION = 10
 
+# Clean URLs (without .html extension)
+ARTICLE_URL = '{slug}'
+ARTICLE_SAVE_AS = '{slug}/index.html'
+
 # Static files to copy
 STATIC_PATHS = ['images', 'llms.txt']
 EXTRA_PATH_METADATA = {
